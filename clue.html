@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Password Protected Page</title>
+  <style>
+    #protectedContent {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Enter Password to Access Page</h2>
+
+<input type="password" id="passwordInput" placeholder="Enter password">
+<button onclick="checkPassword()">Submit</button>
+
+<p id="message"></p>
+
+<div id="protectedContent">
+  <h3>"Main garmiyon ka raja hoon, mera phal sabko pasand aata hai."</h3>
+  <p></p>
+</div>
+
+<script>
+  function checkPassword() {
+    var password = document.getElementById("passwordInput").value;
+    var correctPassword = "T122"; // Change this password
+
+    if (password === correctPassword) {
+      document.getElementById("protectedContent").style.display = "block";
+      document.getElementById("message").innerHTML = "";
+    } else {
+      document.getElementById("message").innerHTML = "❌ Incorrect Password";
+    }
+  }
+</script>
+
+</body>
+</html>
